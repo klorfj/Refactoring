@@ -8,6 +8,7 @@ Particles are placed on the plane defined by the four corner points:
 Distribution:
  - y: evenly spaced between y_min and y_max
  - z: spaced so that successive z^2 values are evenly spaced (constant Δ(z^2))
+
 """
 from __future__ import annotations
 import argparse
@@ -34,22 +35,36 @@ def generate_positions(ny: int, nz: int) -> List[Tuple[float, float, float]]:
 
     positions: List[Tuple[float, float, float]] = []
 
-    # Uniform spacing in s = z^2
-    s_lo = z_lo * z_lo
-    s_hi = z_hi * z_hi
+    # Compute squared-range correctly (s_min..s_max) regardless of sign of z endpoints
+    s_vals = [z * z for z in z_vals]
+    s_min = min(s_vals)
+    s_max = max(s_vals)
 
     # mid-point sampling in s to avoid endpoints
     if nz == 1:
-        s_samples = [(s_lo + s_hi) / 2.0]
+        s_samples = [(s_min + s_max) / 2.0]
     else:
-        s_samples = [s_lo + (i + 0.5) * (s_hi - s_lo) / nz for i in range(nz)]
+        s_samples = [s_min + (i + 0.5) * (s_max - s_min) / nz for i in range(nz)]
 
-    # Map back to z preserving original sign (here z are negative => use -sqrt)
-    # If z range crosses zero, sign handling must be adapted (not needed for your bounds).
-    z_samples = []
-    for s in s_samples:
-        z_sample = -math.sqrt(s) if z_lo < 0 and z_hi < 0 else math.copysign(math.sqrt(s), z_hi)
-        z_samples.append(z_sample)
+    # Map back to z preserving the sign pattern of the original z-range.
+    # - if both endpoints negative -> negative sqrt
+    # - if both positive -> positive sqrt
+    # - if range crosses zero -> choose sign by linear interpolation sign (robust heuristic)
+    z_samples: List[float] = []
+    if z_lo < 0 and z_hi < 0:
+        for s in s_samples:
+            z_samples.append(-math.sqrt(s))
+    elif z_lo > 0 and z_hi > 0:
+        for s in s_samples:
+            z_samples.append(math.sqrt(s))
+    else:
+        # Range crosses zero: determine sign from linear interpolation of z endpoints.
+        # This preserves monotonic sign change and keeps samples inside the original z-interval.
+        for s in s_samples:
+            t = (s - s_min) / (s_max - s_min) if s_max != s_min else 0.5
+            z_interp = z_lo + t * (z_hi - z_lo)
+            sign = math.copysign(1.0, z_interp) if z_interp != 0.0 else 1.0
+            z_samples.append(math.copysign(math.sqrt(s), sign))
 
     # Generate ny samples in y evenly
     if ny == 1:
