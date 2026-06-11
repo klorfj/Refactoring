@@ -1,0 +1,2 @@
+wmake -update src/lagrangian/intermediate
+wmake -update applications/solvers/lagrangian/reactingParcelFoam/reactingHeterogenousParcelFoam/

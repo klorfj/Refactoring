@@ -1,0 +1,157 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.2.0                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    rho
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-07;
+        relTol          0.1;
+    }
+
+    rhoFinal
+    {
+        $rho;
+        relTol          0;
+    }
+
+    p_rgh
+    {
+        solver          GAMG;
+        tolerance       1e-07;
+        relTol          0.1;
+        smoother        GaussSeidel;
+        maxIter         30;
+    }
+
+    p_rghFinal
+    {
+        $p_rgh;
+        relTol          0;
+    }
+
+    phi
+    {
+        $p_rgh;
+    }
+    
+    "(U|k|epsilon)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-06;
+        relTol          0.1;
+    }
+
+    "(U|k|epsilon)Final"
+    {
+        $U;
+        relTol          0;
+    }
+
+    "(Yi|O2|N2|CH4|CO2|H2O)"
+    {
+        solver          PBiCGStab;
+        preconditioner  DILU;
+        tolerance       1e-7;
+        relTol          0.1;
+    }
+
+    "(Yi|O2|N2|CH4|CO2|H2O)Final"
+    {
+        $Yi;
+        relTol          0;
+    }
+            
+    h
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-7;
+        relTol          0.1;
+    }
+
+    hFinal
+    {
+        $h;
+        relTol          0;
+    }
+
+    G
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-7;
+        relTol          0.1;
+        maxIter         30;
+    }
+
+    GFinal
+    {
+        $G;
+        relTol          0;
+    }
+
+}
+
+PIMPLE
+{
+    momentumPredictor   yes;
+    nOuterCorrectors    1;
+    nCorrectors         1; // 2;
+    nNonOrthogonalCorrectors 0;
+
+    pRefCell          0;
+    pRefValue         0;
+    pRelaxation       0.05;
+
+    pMaxFactor          1.05; //1.2; //2.0;
+    pMinFactor          0.98; //0.9; //0.7;   
+
+    maxDeltaT           1e-4; //1e-3;
+    maxCo               0.1; //0.25;
+    alphaTemp           0.05;
+    alphaY              0.05;
+    Yref
+    {
+        O2                  0.1;
+        CH4                 0.1;
+    }
+    rDeltaTSmoothingCoeff   0; // 0.05; //0.025;
+    rDeltaTDampingCoeff     0; // 1;
+}
+
+relaxationFactors
+{
+    fields
+    {
+        p               0.08;
+        rho 		    0.2;   
+    }
+
+    equations
+    {
+        U               0.5;
+        h               0.03;
+        "(Yi|O2|CO2|H2O)" 0.2;
+    }
+}
+
+
+// ************************************************************************* //

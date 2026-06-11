@@ -1,0 +1,13 @@
+species
+(
+    N2
+    O2
+    CO2
+    H2O
+);
+
+reactions
+{}
+
+
+

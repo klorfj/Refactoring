@@ -1,0 +1,36 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2.2.0                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+actions
+(
+    {
+        name    porosityCellSet;
+        type    cellSet;
+        action  new;
+        source  boxToCell;
+        box     (-9.84194 -1.96691e-18 -9.842) (9.84156 1.246 9.84183);
+    }
+    {
+        name    porosity;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        set     porosityCellSet;
+    }
+);
+
+// ************************************************************************* //

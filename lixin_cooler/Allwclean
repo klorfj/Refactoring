@@ -1,0 +1,2 @@
+wclean src/lagrangian/intermediate
+wclean applications/solvers/lagrangian/reactingParcelFoam/reactingHeterogenousParcelFoam/

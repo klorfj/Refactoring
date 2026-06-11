@@ -1,0 +1,4 @@
+SOURCE = \
+$(REACTINGHETERMPPARCEL)/makeBasicHeterogeneousReactingParcelSubmodels.C \
+
+# sources

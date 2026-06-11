@@ -1,0 +1,19 @@
+PARCELS=parcels
+BASEPARCELS=$(PARCELS)/baseClasses
+DERIVEDPARCELS=$(PARCELS)/derived
+
+CLOUDS=clouds
+BASECLOUDS=$(CLOUDS)/baseClasses
+DERIVEDCLOUDS=$(CLOUDS)/derived
+
+/* kinematic parcel sub-models */
+KINEMATICPARCEL=$(DERIVEDPARCELS)/basicKinematicParcel
+$(KINEMATICPARCEL)/defineBasicMyKinematicParcel.C
+$(KINEMATICPARCEL)/makeBasicMyKinematicParcelSubmodels.C 
+
+/* heterogeous reacting parcel sub-models */
+REACTINGHETERMPPARCEL=$(DERIVEDPARCELS)/basicHeterogeneousReactingParcel
+$(REACTINGHETERMPPARCEL)/defineBasicMyHeterogeneousReactingParcel.C
+$(REACTINGHETERMPPARCEL)/makeBasicMyHeterogeneousReactingParcelSubmodels.C
+
+LIB = $(FOAM_USER_LIBBIN)/libmylagrangianIntermediate

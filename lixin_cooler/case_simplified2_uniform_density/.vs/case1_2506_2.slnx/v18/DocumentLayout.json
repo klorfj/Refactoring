@@ -1,0 +1,81 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\constant\\reactingCloud1Positions||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:constant\\reactingCloud1Positions||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\system\\controlDict||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:system\\controlDict||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\constant\\reactingCloud1Properties||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:constant\\reactingCloud1Properties||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 204,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "controlDict",
+              "DocumentMoniker": "D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\system\\controlDict",
+              "RelativeDocumentMoniker": "system\\controlDict",
+              "ToolTip": "D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\system\\controlDict",
+              "RelativeToolTip": "system\\controlDict",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-06-08T13:22:13.456Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "reactingCloud1Properties",
+              "DocumentMoniker": "D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\constant\\reactingCloud1Properties",
+              "RelativeDocumentMoniker": "constant\\reactingCloud1Properties",
+              "ToolTip": "D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\constant\\reactingCloud1Properties",
+              "RelativeToolTip": "constant\\reactingCloud1Properties",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAF8AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-06-08T13:16:53.958Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "reactingCloud1Positions",
+              "DocumentMoniker": "D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\constant\\reactingCloud1Positions",
+              "RelativeDocumentMoniker": "constant\\reactingCloud1Positions",
+              "ToolTip": "D:\\Div\\klorfj-v2406\\run\\lixin_cooler\\case1_2506_2\\constant\\reactingCloud1Positions",
+              "RelativeToolTip": "constant\\reactingCloud1Positions",
+              "ViewState": "AgIAABcAAAAAAAAAAAAAAEQAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-06-08T13:19:01.638Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

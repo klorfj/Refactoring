@@ -1,0 +1,166 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1806                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      thermophysicalProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+thermoType
+{
+    type            heRhoThermo;
+    mixture         reactingMixture;
+    transport       sutherland;
+    thermo          janaf;
+    energy          sensibleEnthalpy;
+    equationOfState perfectGas;
+    specie          specie;
+}
+
+
+thermophysicalProperties
+{
+    Tmin 150;
+    Tmax 5000;
+}
+
+
+chemistryReader foamChemistryReader;
+
+foamChemistryFile "<constant>/reactions";
+
+foamChemistryThermoFile "<constant>/thermo.compressibleGas";
+
+inertSpecie   N2;
+
+liquids
+{}
+
+solids
+{
+    Fe3O4
+    {
+        defaultCoeffs   no;
+        Fe3O4Coeffs
+        {
+            rho             3468;
+            Cp              850;
+            kappa           0.04;
+            Hf              0;
+            emissivity      1.0;
+            W               232;
+        }
+    }
+
+    Fe2O3
+    {
+        defaultCoeffs   no;
+        Fe2O3Coeffs
+        {
+            rho             3468;
+            Cp              710;
+            kappa           0.04;
+            Hf              525e3; //Heat of reaction HfProd - HfFuel
+            emissivity      1.0;
+            W               159;   //Kg/Kmole
+        }
+    }
+
+    CaCO3
+    {
+        defaultCoeffs   no;
+        CaCO3Coeffs
+        {
+            rho             3468;
+            Cp              834;
+            kappa           0.04;
+            Hf              0;
+            emissivity      1.0;
+            W               100;
+        }
+    }
+
+    CaO
+    {
+        defaultCoeffs   no;
+        CaOCoeffs
+        {
+            rho             3468;
+            Cp              892;
+            kappa           0.04;
+            Hf              0;
+            emissivity      1.0;
+            W               56;
+        }
+    }
+
+    Dolomite
+    {
+        defaultCoeffs   no;
+        DolomiteCoeffs
+        {
+            rho             3468;
+            Cp              920;
+            kappa           0.04;
+            Hf              0;
+            emissivity      1.0;
+            W               184.0;
+        }
+    }
+
+    MgO
+    {
+        defaultCoeffs   no;
+        MgOCoeffs
+        {
+            rho             3468;
+            Cp              880;
+            kappa           0.04;
+            Hf              0;
+            emissivity      1.0;
+            W               40.0;
+        }
+    }
+
+    PH2O
+    {
+        defaultCoeffs   no;
+        PH2OCoeffs
+        {
+            rho             3468;
+            Cp              1000;
+            kappa           0.04;
+            Hf              0;
+            emissivity      1.0;
+            W               18.0;
+        }
+    }
+
+    iron
+    {
+        defaultCoeffs   no;
+        ironCoeffs
+        {
+            rho             7800;
+            Cp              469;
+            kappa           80.4;
+            Hf              0;
+            emissivity      1.0;
+            W               56;
+        }
+    }
+}
+
+// de-activate the pressure-work term when running local time-stepping
+dpdt            no;
+
+// ************************************************************************* //

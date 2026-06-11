@@ -1,0 +1,53 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1906                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      boundaryRadiationProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+".*"
+{
+    type            lookup;
+    emissivity      0.9;
+    absorptivity    0.9;
+}
+
+inner_wall
+{
+    type            lookup;
+    emissivity      0.7;
+    absorptivity    0.7;
+}
+
+outer_wall
+{
+    type            lookup;
+    emissivity      0.7;
+    absorptivity    0.7;
+}
+
+pellet_inlet_wall
+{
+    type            lookup;
+    emissivity      0.7;
+    absorptivity    0.7;
+}
+
+pellet_outlet_wall
+{
+    type            lookup;
+    emissivity      0.7;
+    absorptivity    0.7;
+}
+
+// ************************************************************************* //
